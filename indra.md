@@ -1,7 +1,7 @@
 The base plugin applies the following settings:
 
 - Adds a `sonatypeSnapshots()` [repository extension](#repository-extensions) for the Sonatype OSS snapshots repository.
-- Enforces UTF-8 encoding for source code and Javadoc
+- Enforces `UTF-8` encoding for source code and Javadoc
 - Applies all list options and generate method parameter names in bytecode
 - Applies the `release`, `sourceCompatibility`, and `targetCompatibility` options for a chosen Java target (configured in the extension)
 - Instructs all `Test` tasks to use JUnit5
