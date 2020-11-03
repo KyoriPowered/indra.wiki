@@ -10,6 +10,14 @@ The base plugin applies the following settings:
 - Adds the `java` `SoftwareComponent` to the [[publishing plugin|indra-publishing]]'s managed publication
 - Auto-links Javadoc to the target Java release's API documentation
 
+## `indra` extension properties
+
+Property                                     | Description                                                    | Default
+-------------------------------------------- | -------------------------------------------------------------- | -------
+`java`                                       | The default `JavaVersion` to target                            | Java 8
+`reproducibleBuilds`                         | Whether to configure archive options                           | `true`
+`includeJavaSoftwareComponentInPublications` | If the standard java artifacts should be added to publications | `true`
+
 ## Repository extensions
 
 *Indra* provides a mechanism to declare custom maven repositories in a way compatible with both Groovy and Kotlin buildscripts. Internally it is only used for the `sonatypeSnapshots` repository, but the same mechanism is extensible for use in other plugins.
