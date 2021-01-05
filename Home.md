@@ -2,6 +2,8 @@ Welcome to the `indra` wiki!
 
 Indra is packaged as a set of modular plugins, each adding a bit of functionality. Currently, these plugins fall into two main groups: General build setup, and publishing setup.
 
+Currently, Indra requires Gradle *6.7* or newer. We expect to continue taking advantage of new Gradle features as they are released, so new versions of Indra may raise the minimum Gradle version.
+
 Most of the plugins are configured through the `indra` extension. Each plugin describes the properties it directly uses.
 
 # General
