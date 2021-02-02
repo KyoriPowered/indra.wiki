@@ -21,3 +21,5 @@ Most of the plugins are configured through the `indra` extension. Each plugin de
 [[net.kyori.indra.publishing.bintray|indra-publishing-bintray]] (*since v1.1.0*) -- Configure publishing Indra publications to Bintray repositories
 
 [[net.kyori.indra.publishing.sonatype|indra-publishing-sonatype]] -- Configure publishing Indra publications to Sonatype OSSRH, for deployment to Maven Central
+
+[[net.kyori.indra.publishing.gradle-plugin|indra-publishing-gradle-plugin]] (*since v1.3.0*) -- Configure publishing plugins, to the Gradle Plugin Portal or other locations
