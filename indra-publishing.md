@@ -18,8 +18,8 @@ Method                                            | Description
 `publishReleasesTo(id, url)`                      | As above, but only for releases.
 `publishSnapshotsTo(id, url)`                     | As above, but only for snapshots.
 `configurePublications(Action<MavenPublication>)` | Add an action to be applied to the `indra`-created publication.
-`github(user, repo, config)`                      | Set up any of scm, issue tracker, and publishing to point to a GitHub repository. All except publishing default to `true`.
-`gitlab(user, repo, config)`                      | Set up any of SCM and issue tracker to point to GitLab. All default to `true`.
+`github(user, repo, config)`                      | Set up any of scm, issue tracker, CI, and publishing to point to a GitHub repository. All except publishing and CI default to `true`.
+`gitlab(user, repo, config)`                      | Set up any of SCM, issue tracker, and CI to point to GitLab. All except CI default to `true`.
 `apache2License()`                                | Set the license property to the `Apache 2.0` license.
 `mitLicense()`                                    | Set the license property to the `MIT` license.
 
@@ -30,3 +30,4 @@ Property  | Description                                                         
 `issues`  | The issue tracker to reference in the project metadata.                                      | `null`
 `license` | Information about the project's license. Does not yet configure the `license-header` plugin. | `null`
 `scm`     | Information about the version control system used for the project.                           | `null`
+`ci`      | Information about the continuous integration system used for this project.                   | `null`
