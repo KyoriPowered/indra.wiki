@@ -14,9 +14,21 @@ The base plugin applies the following settings:
 
 Property                                     | Description                                                    | Default
 -------------------------------------------- | -------------------------------------------------------------- | -------
-`java`                                       | The default `JavaVersion` to target                            | Java 8
+~~`java`~~                                   | *Deprecated*, see `javaVersions` instead.                      | Java 8
 `reproducibleBuilds`                         | Whether to configure archive options                           | `true`
 `includeJavaSoftwareComponentInPublications` | If the standard java artifacts should be added to publications | `true`
+`javaVersions`                               | Options to configure which java versions are targeted and built with (see [`javaVersions`](#javaversions)) | *see below*
+
+## `javaVersions`
+
+This sub-section of the extension exposes specific properties about which Java language versions should be targeted, built with, and tested against. The new toolchains support in Gradle 6.7 is used to enforce specific versions.
+
+- *target*: The specific Java version to target. This setting will apply the `--release` flag where necessary.
+- *minimumToolchain*: The minimum toolchain. If `target` is a higher version than this version, `target` will be used as the minimum toolchain version instead.
+- *strictVersions*: If true, will enforce that exactly the minimum toolchain version is used, and will run tests on versions other than the current JVM. This defaults to false, unless the `CI` environment variable is set (as it is on GitHub Actions and Travis) or the `strictMultireleaseVersions` Gradle property is set.
+- *testWith(versions...)*: Add other Java versions to test with. Each test version must be at least the `target` version.
+- *enablePreviewFeatures*: Whether to enable Java preview features for the target version. Default `false`.
+
 
 ## Repository extensions
 
