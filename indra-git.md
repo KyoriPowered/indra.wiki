@@ -2,7 +2,9 @@ The `net.kyori.indra.git` plugin provides git repository information within the 
 
 `indra-git` is a standalone plugin, and can operate without using any of the other components of the Indra suite.
 
-This plugin exposes all its functionality within the `indraGit` extension, which is always available, even if the project is not within a git repository checkout. Generally, the extension's methods will aim to fail safely -- returning empty collections or `null` when a repository is not present.
+This plugin exposes most of its functionality within the `indraGit` extension, which is always available, even if the project is not within a git repository checkout. Generally, the extension's methods will aim to fail safely -- returning empty collections or `null` when a repository is not present.
+
+A `requireClean` task is added that, when executed, will fail if the project is in a git checkout that has uncommitted changes.
 
 ## `indraGit` extension methods
 
