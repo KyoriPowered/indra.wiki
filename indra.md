@@ -4,7 +4,7 @@ The base plugin applies the following settings:
 - Enforces `UTF-8` encoding for source code, Javadoc, and resource filtering
 - Applies all list options and generate method parameter names in bytecode
 - Applies the `release`, `sourceCompatibility`, and `targetCompatibility` options for a chosen Java target (configured in the extension)
-- Instructs all `Test` tasks to use JUnit5
+- Instructs all `Test` tasks to use the JUnit platform (as used by JUnit 5)
 - Generates source and javadoc jars
 - Makes builds more reproducible by configuring archive tasks to discard file timestamps and use reproducible file order
 - Adds the `java` `SoftwareComponent` to the [[publishing plugin|indra-publishing]]'s managed publication
