@@ -1,0 +1,12 @@
+# General
+
+- [[net.kyori.indra|indra]]
+- [[net.kyori.indra.checkstyle|indra-checkstyle]]
+- [[net.kyori.indra.license-header|indra-license-header]]
+- [[net.kyori.indra.git|indra-git]]
+
+# Publishing
+
+- [[net.kyori.indra.publishing|indra-publishing]]
+- [[net.kyori.indra.publishing.sonatype|indra-publishing-sonatype]]
+- [[net.kyori.indra.publishing.gradle-plugin|indra-publishing-gradle-plugin]]
