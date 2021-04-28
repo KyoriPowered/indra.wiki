@@ -1,7 +1,7 @@
 The base plugin applies the following settings:
 
 - Adds a `sonatypeSnapshots()` [repository extension](#repository-extensions) for the Sonatype OSS snapshots repository.
-- Enforces `UTF-8` encoding for source code and Javadoc
+- Enforces `UTF-8` encoding for source code, Javadoc, and resource filtering
 - Applies all list options and generate method parameter names in bytecode
 - Applies the `release`, `sourceCompatibility`, and `targetCompatibility` options for a chosen Java target (configured in the extension)
 - Instructs all `Test` tasks to use JUnit5
@@ -9,43 +9,71 @@ The base plugin applies the following settings:
 - Makes builds more reproducible by configuring archive tasks to discard file timestamps and use reproducible file order
 - Adds the `java` `SoftwareComponent` to the [[publishing plugin|indra-publishing]]'s managed publication
 - Auto-links Javadoc to the target Java release's API documentation
+- Adds basic support for producing multi-release jars
 
 ## `indra` extension properties
 
-Property                                     | Description                                                    | Default
--------------------------------------------- | -------------------------------------------------------------- | -------
-~~`java`~~                                   | *Deprecated*, see `javaVersions` instead.                      | Java 8
-`reproducibleBuilds`                         | Whether to configure archive options                           | `true`
-`includeJavaSoftwareComponentInPublications` | If the standard java artifacts should be added to publications | `true`
-`javaVersions`                               | Options to configure which java versions are targeted and built with (see [`javaVersions`](#javaversions)) | *see below*
+Property                                       | Description                                                    | Default
+---------------------------------------------- | -------------------------------------------------------------- | -------
+`reproducibleBuilds()`                         | Whether to configure archive options                           | `true`
+`includeJavaSoftwareComponentInPublications()` | If the standard java artifacts should be added to publications | `true`
+`javaVersions()`                               | Options to configure which java versions are targeted and built with (see [`javaVersions`](#javaversions)) | *see below*
 
 ## `javaVersions`
 
 This sub-section of the extension exposes specific properties about which Java language versions should be targeted, built with, and tested against. The new toolchains support in Gradle 6.7 is used to enforce specific versions.
 
-- *target*: The specific Java version to target. This setting will apply the `--release` flag where necessary.
-- *minimumToolchain*: The minimum toolchain. If `target` is a higher version than this version, `target` will be used as the minimum toolchain version instead.
-- *strictVersions*: If true, will enforce that exactly the minimum toolchain version is used, and will run tests on versions other than the current JVM. This defaults to false, unless the `CI` environment variable is set (as it is on GitHub Actions and Travis) or the `strictMultireleaseVersions` Gradle property is set.
+- *target()*: The specific Java version to target. This setting will apply the `--release` flag where necessary.
+- *minimumToolchain()*: The minimum toolchain. If `target` is a higher version than this version, `target` will be used as the minimum toolchain version instead.
+- *strictVersions()*: If true, will enforce that exactly the minimum toolchain version is used, and will run tests on versions other than the current JVM. This defaults to false, unless the `CI` environment variable is set (as it is on GitHub Actions and Travis) or the `strictMultireleaseVersions` Gradle property is set.
 - *testWith(versions...)*: Add other Java versions to test with. Each test version must be at least the `target` version.
-- *enablePreviewFeatures*: Whether to enable Java preview features for the target version. Default `false`.
+- *enablePreviewFeatures()*: Whether to enable Java preview features for the target version. Default `false`.
 
+## Multi-release jar configuration
+
+**New in v2.0.0:** Indra adds the `multirelease` extension to each source set in the project. This allows producing multi-release jars, optionally supporting JPMS modules.
+
+While variants can be added to any source set, Indra has some default integrations for the `main` and `test` source sets. In `main`, any use of multirelease variants will result in any `Test` tasks using the project's output jar rather than unpacked directories, to run tests taking into account multirelease variants. In `test`, any multirelease variant will be added as test classes to the equivalent versioned test task declared in `testWith`. This allows writing tests that target a higher Java version than the overall project is built for.
+
+Be aware that Eclipse does not support per-`SourceSet` Java language target versions, so the project's language level may need to be changed in-IDE to effectively work on different source versions.
+
+### Configurable properties
+
+- *alternateVersions*: A series of Java version numbers to target. Each version number must be greater than `8`, *and* greater than the `target` version set in `javaVersions`.
+- *moduleName*: The name of a module, optional unless the final artifact is actually a java module.
+- *configureVariants*: Register actions that will be executed for every variant created. This allows configuring tasks that may be created for the underlying source set representing the multirelease variant.
+
+### Example
+
+This creates a Java 9 multirelease variant, assuming that the project's base version is Java 8. A module name is specified, allowing a `module-info` file to be provided.
+
+```kotlin
+
+sourceSets {
+  main {
+    multirelease {
+      alternateVersions(9)
+      moduleName("com.example.myproject")
+    }
+  }
+}
+
+```
 
 ## Repository extensions
 
 *Indra* provides a mechanism to declare custom maven repositories in a way compatible with both Groovy and Kotlin buildscripts. Internally it is only used for the `sonatypeSnapshots` repository, but the same mechanism is extensible for use in other plugins.
 
-**Example:**
+### Example
 
 ```kotlin
 
 // Declare some repositories, with extension functions for Kotlin buildscripts
 
 fun RepositoryHandler.myRepo() = myRepo.addTo(this)
-private val myRepo = RemoteRepository(
-  name = "myRepo", 
-  url = "https://my.repository.url/", 
-  releases = true /* whether the repo should be searched for release artifacts */, 
-  snapshots = false /* whether the repo should be searched for snapshot artifacts */
+private val myRepo = RemoteRepository.releasesOnly(
+  /* name = */ "myRepo", 
+  /* url = */ "https://my.repository.url/",
 )
 
 internal val allRepos = listOf(
@@ -57,7 +85,7 @@ internal val allRepos = listOf(
 class InMyPlugin : Plugin<Project> {
   override fun apply(project: Project) {
     // [...]
-    registerRepositoryExtensions(repositories, allRepos)
+    Repositories.registerRepositoryExtensions(repositories, allRepos)
     // [...]
   }
 }
