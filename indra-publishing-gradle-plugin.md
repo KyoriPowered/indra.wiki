@@ -5,10 +5,12 @@ Indra's gradle plugin publishing plugin extends the configuration performed by t
 
 In addition to the standard indra extension applicable to every publication type, this plugin adds the `indraPluginPublishing` to allow declaring Gradle plugins in one place for both the built-in plugin descriptor generation and the plugin portal publishing features.
 
-Method                                                          | Description
---------------------------------------------------------------- | --------------------------------------------------------------
-`plugin(relativeId, mainClass, displayName, description, tags)` | Declare a plugin that should have a plugin marker published
-`pluginIdBase`                                                  | Set the base that the `relativeId` in plugin IDs should be appended to. Defaults to the project group.
+Method                                                              | Description
+------------------------------------------------------------------- | --------------------------------------------------------------
+`plugin(relativeId, mainClass, displayName[, description[, tags]])` | Declare a plugin that should have a plugin marker published
+`pluginIdBase(base)`                                                | Set the base that the `relativeId` in plugin IDs should be appended to. Defaults to the project group.
+`website(url)`                                                      | Provide a website to display next to every plugin in this project.
+`bundleTags(tags...)`                                               | Tags to apply to this project's overall plugin bundle. These can be overridden per-plugin as well.
 
 ## Plugin portal publishing properties
 
