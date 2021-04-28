@@ -1,0 +1,17 @@
+The `net.kyori.indra.git` plugin provides git repository information within the Gradle build. This is similar to the old `grgit` plugin, but lighter-weight, not as attached to Groovy language details, not hosted in JCenter, and more actively maintained.
+
+This plugin exposes all its functionality within the `indraGit` extension, which is always available, even if the project is not within a git repository checkout. Generally, the extension's methods will aim to fail safely -- returning empty collections or `null` when a repository is not present.
+
+## `indraGit` extension methods
+
+Method                                    | Description
+----------------------------------------- | ------------------------------
+`isPresent()`                             | Whether the current project is in a git repository checkout
+`git()`                                   | The git repository the current project is in, or `null`
+`tags()`                                  | A list of tag `Ref`s pointing to all tags in the repository, or an empty list if not in a git repository
+`headTag()`                               | If `HEAD` is a tagged object, the tag that refers to the commit at `HEAD`, otherwise `null`
+`describe()`                              | What would be the output of `git describe --tags --long`, or `null` if not in a git repository
+`branchName()`                            | The name of the branch currently checked out, or `null` at a detached `HEAD`
+`branch()`                                | A `Ref` describing the currently checked out branch
+`commit()`                                | The `ObjectId` of the current commit at `HEAD`
+`applyVcsInformationToManifest(manifest)` | Add the commit and branch to a jar `Manifest` as the `Git-Commit` and `Git-Branch` attributes.
