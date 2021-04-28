@@ -9,4 +9,4 @@ The `net.kyori.indra.checkstyle` plugin configures the `checkstyle` plugin to:
 
 Property     | Description                | Default
 ------------ | -------------------------- | -------
-`checkstyle` | Checkstyle version to use. | `8.36.2`
+`checkstyle()` | Checkstyle version to use. | `8.42`
