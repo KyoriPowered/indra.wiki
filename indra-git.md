@@ -6,6 +6,10 @@ This plugin exposes most of its functionality within the `indraGit` extension, w
 
 A `requireClean` task is added that, when executed, will fail if the project is in a git checkout that has uncommitted changes.
 
+**Caution:** There are some cases where functionality can be limited when using certain CI setups:
+  - On GitHub Actions, a shallow checkout is performed by default. This will not include certain repository information, such as tags. This can be resolved by setting the `fetch-depth` option to `0`
+  - When using a Docker image on GitHub Actions, no git information will be available if `git` is not on the `PATH` inside the image itself. The `checkout` action will fetch using GitHub's download function rather than a real checkout.
+
 ## `indraGit` extension methods
 
 Method                                    | Description
