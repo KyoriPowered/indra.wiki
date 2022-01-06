@@ -1,4 +1,4 @@
-Welcome to the `indra` wiki! This wiki currently documents version **2.0.0**. Information may not be accurate for any earlier or later version.
+Welcome to the `indra` wiki! This wiki currently documents version **2.1.0**. Information may not be accurate for any earlier or later version.
 
 Indra is packaged as a set of modular plugins, each adding a bit of functionality. Currently, these plugins fall into two main groups: General build setup, and publishing setup.
 
