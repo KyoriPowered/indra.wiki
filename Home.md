@@ -16,6 +16,8 @@ Most of the plugins are configured through the `indra` extension. Each plugin de
 
 [[net.kyori.indra.git|indra-git]] -- Expose `git` information from the project to Gradle, with direct access to JGit available
 
+[[net.kyori.indra.crossdoc|indra-crossdoc]] (*since v2.1.0*) -- Automatically cross-link Javadoc from interdependent modules within a single build
+
 # Publishing
 
 [[net.kyori.indra.publishing|indra-publishing]] -- Set up a Maven publication with common parameters automatically filled out
