@@ -4,6 +4,7 @@
 - [[net.kyori.indra.checkstyle|indra-checkstyle]]
 - [[net.kyori.indra.license-header|indra-license-header]]
 - [[net.kyori.indra.git|indra-git]]
+- [[net.kyori.indra.crossdoc|indra-crossdoc]]
 
 # Publishing
 
