@@ -35,7 +35,7 @@ This sub-section of the extension exposes specific properties about which Java l
 
 While variants can be added to any source set, Indra has some default integrations for the `main` and `test` source sets. In `main`, any use of multirelease variants will result in any `Test` tasks using the project's output jar rather than unpacked directories, to run tests taking into account multirelease variants. In `test`, any multirelease variant will be added as test classes to the equivalent versioned test task declared in `testWith`. This allows writing tests that target a higher Java version than the overall project is built for.
 
-Be aware that Eclipse does not support per-`SourceSet` Java language target versions, so the project's language level may need to be changed in-IDE to effectively work on different source versions.
+Be aware that Eclipse does not support per-`SourceSet` Java language target versions, so indra will set the in-IDE language level for the entire project to the highest multi-release variant used.
 
 ### Configurable properties
 
