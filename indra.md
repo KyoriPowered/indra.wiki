@@ -62,9 +62,29 @@ sourceSets {
 
 ## Repository extensions
 
+### Sonatype OSSRH Snapshots
+
+*(since v2.1.0)* Indra registers an extension on a project's repository handler that allows registering the traditional `oss.sonatype.org` snapshot repository, as well as newer `sNN` (ex. `s01`) repository instances with the project.
+
+Gradle 7.4 adds the code generation features necessary for this new syntax to be useful in Kotlin buildscripts, but for Groovy buildscripts it can be used on any version.
+
+The supported methods are:
+
+```groovy
+repositories {
+  sonatype.ossSnapshots() // on oss.sonatype.org
+  sonatype.s01Snapshots() // on s01.oss.sonatype.org
+  sonatype.snapshotsOn(host) // any future numbered hosts
+}
+```
+
+### Custom repositories
+
 *Indra* provides a mechanism to declare custom maven repositories in a way compatible with both Groovy and Kotlin buildscripts. Internally it is only used for the `sonatypeSnapshots` repository, but the same mechanism is extensible for use in other plugins.
 
-### Example
+Gradle 7.4 introduces DSL stub generation for repository extensions to Kotlin buildscripts, so this functionality is less applicable in newer versions, and will likely not see much further development.
+
+#### Example
 
 ```kotlin
 
