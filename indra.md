@@ -42,6 +42,8 @@ Be aware that Eclipse does not support per-`SourceSet` Java language target vers
 - *alternateVersions*: A series of Java version numbers to target. Each version number must be greater than `8`, *and* greater than the `target` version set in `javaVersions`.
 - *moduleName*: The name of a module, optional unless the final artifact is actually a java module.
 - *configureVariants*: Register actions that will be executed for every variant created. This allows configuring tasks that may be created for the underlying source set representing the multirelease variant.
+- *requireAllPackagesExported*: Register a validation task that will ensure all packages in a module are exported. The overload that takes an Action to configure the task, for such things as configuring exclusions
+- *applyToJavadoc*: A flag to reconfigure the Javadoc task for this source set to include content from multirelease variants. This allows producing modular Javadoc from a multi-release artifact.
 
 ### Example
 
