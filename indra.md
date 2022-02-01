@@ -112,3 +112,7 @@ class InMyPlugin : Plugin<Project> {
   }
 }
 ```
+
+## Eclipse annotation processing
+
+If the `com.diffplug.eclipse.apt` plugin is applied to the project that Indra is applied to, Indra will configure it to integrate with Buildship, and ensure that the generated `.factorypath` is an accurate mirror of Gradle's annotation processor list. This is in contrast to the default behaviour, which is to merge the Gradle `annotationProcessor` configuration into the existing file.
