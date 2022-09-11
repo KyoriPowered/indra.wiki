@@ -18,7 +18,7 @@ For example, if subprojects have a name prefix of `foobar-`, this could be strip
 
 ```gradle
 indraCrossdoc {
-  nameBasedUrlProvider {
+  nameBasedDocumentationUrlProvider {
     projectNamePrefix = 'foobar-'
   }
 }
@@ -29,7 +29,7 @@ indraCrossdoc {
 ```gradle
 indraCrossdoc {
   baseUrl() // base URL for link generation
-  projectDocUrlProvider() // set a custom ProjectDocumentationUrlProvider
+  projectDocumentationUrlProvider() // set a custom ProjectDocumentationUrlProvider
   nameBasedDocumentationUrlProvider { // or set + configure projectDocUrlProvider to a standard implementation
     projectNamePrefix = "some-prefix-" // (optional) prefix to strip
     version = "latest" // (optional) defaulting to current project version, can be cleared or overridden
