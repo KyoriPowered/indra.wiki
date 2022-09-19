@@ -1,5 +1,7 @@
 The `net.kyori.indra.licenser.spotless` plugin *(since v2.2.0)* configures the license header formatter in the [spotless](https://github.com/diffplug/spotless) plugin. The options it provides better match the bells and whistles provided by other licenser plugins, like template parameters and applying comment styles.
 
+This plugin currently only configures the header formatting for java, groovy, and kotlin projects. Support for arbitrary formatter extensions is planned in the future.
+
 ## `indraSpotlessLicenser` extension properties
 
 **TODO** here's an example for now:
