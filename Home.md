@@ -12,7 +12,9 @@ Most of the plugins are configured through the `indra` extension. Each plugin de
 
 [[net.kyori.indra.checkstyle|indra-checkstyle]] -- Apply checkstyle based on Kyori file layout
  
-[[net.kyori.indra.license-header|indra-license-header]] -- Apply the [CadixDev Licenser](https://github.com/CadixDev/licenser) plugin and configure it following Kyori conventions
+[[net.kyori.indra.license-header|indra-license-header]] -- *(deprecated since 2.2.0)* Apply the [CadixDev Licenser](https://github.com/CadixDev/licenser) plugin and configure it following Kyori conventions
+
+[[net.kyori.indra.licenser.spotless|indra-licenser-spotless]] -- *(since 2.2.0)* Apply the [Spotless](https://github.com/diffplug/spotless) plugin's license header formatter with extra convenience options
 
 [[net.kyori.indra.git|indra-git]] -- Expose `git` information from the project to Gradle, with direct access to JGit available
 
