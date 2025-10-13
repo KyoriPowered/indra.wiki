@@ -12,7 +12,7 @@ Most of the plugins are configured through the `indra` extension. Each plugin de
 
 [[net.kyori.indra.checkstyle|indra-checkstyle]] -- Apply checkstyle based on Kyori file layout
  
-[[net.kyori.indra.license-header|indra-license-header]] -- *(deprecated since 2.2.0)* Apply the [CadixDev Licenser](https://github.com/CadixDev/licenser) plugin and configure it following Kyori conventions
+~~indra-license-header~~ -- *(deprecated since 2.2.0, removed in v4.0.0)* Apply the [CadixDev Licenser](https://github.com/CadixDev/licenser) plugin and configure it following Kyori conventions
 
 [[net.kyori.indra.licenser.spotless|indra-licenser-spotless]] -- *(since 2.2.0)* Apply the [Spotless](https://github.com/diffplug/spotless) plugin's license header formatter with extra convenience options
 
